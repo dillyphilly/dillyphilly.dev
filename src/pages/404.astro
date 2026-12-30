@@ -1,0 +1,11 @@
+---
+import Hero from "../components/Hero.astro";
+import { nav } from "../data/nav";
+import Base from "../layouts/Base.astro";
+---
+<Base noindex page={{ path: "/404", title: "Page not found", description: "This page doesn’t exist.", paint: "ash" }}>
+  <Hero title="Nothing’s painted here." lede="This page doesn’t exist, or it has moved. Try one of these instead." stroke="38%" />
+  <ul class="wrap flex flex-wrap gap-x-8 gap-y-3 text-xl">
+    {nav.map((n) => <li><a class="link" href={n.href}>{n.label}</a></li>)}
+  </ul>
+</Base>

@@ -1,0 +1,104 @@
+---
+import ProjectRow from "../components/ProjectRow.astro";
+import note from "../assets/paint-in-note.svg?raw";
+import { nav, resume } from "../data/nav";
+import { profile } from "../data/profile";
+import Base from "../layouts/Base.astro";
+import { getJobs } from "../lib/career";
+import { getPage } from "../lib/pages";
+import { getProjects } from "../lib/projects";
+
+const page = await getPage("/");
+const featured = (await getProjects()).filter((p) => p.data.featured);
+const jobs = (await getJobs()).slice(0, 4);
+const strokes = [...nav.filter((n) => n.href !== "/"), resume];
+const reach = ["100%", "84%", "92%", "72%", "80%"];
+---
+<Base page={page}>
+  <section class="painted mb-20 overflow-x-clip">
+    <div class="hero wrap grid items-center gap-x-10 gap-y-12 py-14 lg:grid-cols-[1.1fr_1fr] lg:py-20">
+      <div>
+        <h1 class="text-[clamp(3.5rem,10vw,7rem)] leading-[0.92]">Dylan<br />Phillips</h1>
+        <p class="mt-7 max-w-md font-display text-2xl leading-snug font-semibold">{profile.headline}</p>
+        <p class="mt-4 max-w-md text-ghost/85">
+          I lead data transformations at {profile.company}. Before that I built AI tools for 14,000+ people at SOCOTEC
+          and earned a master’s in data science.
+        </p>
+      </div>
+      <nav aria-label="Explore" class="relative">
+        <div class="note" aria-hidden="true" set:html={note} />
+        <ul class="strokes">
+          {strokes.map((s, i) => (
+            <li style={`--reach: ${reach[i]}; --i: ${i}`}>
+              <a href={s.href} data-paint={s.paint} class="stroke painted paint-in">
+                <span class="font-display text-2xl font-bold tracking-tight md:text-3xl">{s.label}</span>
+                <span class="hint">{s.hint}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="work">
+    <h2 id="work" class="mb-8 text-4xl md:text-5xl">Selected projects</h2>
+    {featured.map((p) => <ProjectRow project={p} level="h3" />)}
+    <p class="border-t border-line pt-6"><a class="link" href="/projects">See all projects</a></p>
+  </section>
+
+  <section class="wrap mt-24" aria-labelledby="career">
+    <h2 id="career" class="mb-8 text-4xl md:text-5xl">Lately</h2>
+    <ol>
+      {jobs.map(({ id, data }) => (
+        <li class="relative grid gap-x-8 border-t border-line py-5 sm:grid-cols-[12rem_1fr]">
+          <span class="text-muted">{data.roles.at(-1)!.start} – {data.roles[0]!.end}</span>
+          <span>
+            <a class="font-display text-xl font-bold tracking-tight decoration-2 underline-offset-4 after:absolute after:inset-0 hover:underline" href={`/experience#${id}`}>{data.company}</a>
+            <span class="block">{data.roles[0]!.title}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+    <p class="border-t border-line pt-6"><a class="link" href="/experience">See all experience</a></p>
+  </section>
+</Base>
+
+<style>
+  .strokes {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .strokes li {
+    /* Bleed off the right edge of the screen. */
+    margin-right: calc(-1 * max(clamp(1.25rem, 4vw, 2.5rem), (100vw - 72rem) / 2 + 2.5rem));
+    display: flex;
+    justify-content: flex-end;
+  }
+  .stroke {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.9rem;
+    width: var(--reach);
+    padding: 0.95rem 1.25rem 1.05rem 2.1rem;
+    border-radius: 999px 0 0 999px;
+    line-height: 1.2;
+  }
+  .hint { font-weight: 550; }
+  .stroke:focus-visible { outline-color: var(--color-ghost); border-radius: 999px 0 0 999px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .stroke { transition: width 250ms var(--ease-brush); }
+    .stroke:hover { width: calc(var(--reach) + 1.75rem); flex-shrink: 0; }
+  }
+  .note { display: none; }
+  @media (min-width: 64rem) {
+    .hero { min-height: min(40rem, calc(100svh - 8rem)); }
+    .note {
+      display: block;
+      width: 8.5rem;
+      margin: 0 0 -1.2rem 1rem;
+    }
+    .note :global(svg) { width: 100%; height: auto; }
+  }
+</style>

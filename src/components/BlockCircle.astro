@@ -1,0 +1,12 @@
+---
+import { blockCircle } from "../lib/circle";
+const n = 23;
+const grid = blockCircle(n);
+---
+<figure>
+  <svg viewBox={`-0.5 -0.5 ${n + 1} ${n + 1}`} class="w-full max-w-sm" role="img" aria-label={`A circle ${n} blocks wide, drawn with square blocks`}>
+    <circle cx={n / 2} cy={n / 2} r={n / 2} fill="none" stroke="var(--color-muted)" stroke-width="0.1" stroke-dasharray="0.4 0.4" />
+    {grid.flatMap((row, y) => row.map((on, x) => on && <rect x={x + 0.04} y={y + 0.04} width="0.92" height="0.92" rx="0.12" fill="var(--color-chartreuse)" stroke="var(--color-ash)" stroke-width="0.07" />))}
+  </svg>
+  <figcaption class="mt-3 text-muted">A circle {n} blocks wide.</figcaption>
+</figure>

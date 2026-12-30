@@ -1,0 +1,119 @@
+---
+import { Image } from "astro:assets";
+import photo from "../assets/dylan.png";
+import Hero from "../components/Hero.astro";
+import Tags from "../components/Tags.astro";
+import { skills } from "../data/profile";
+import Base from "../layouts/Base.astro";
+import { getCommunity } from "../lib/career";
+import { getPage } from "../lib/pages";
+
+const community = await getCommunity();
+---
+<Base page={await getPage("/about")}>
+  <div class="about-hero">
+    <Hero title="Hi, I’m Dylan." lede="I’m a software engineer who likes the whole job: the data underneath, the interface on top, and getting it out the door." stroke="54%" />
+    <div class="photo-wrap wrap">
+      <div class="photo">
+        <Image src={photo} alt="Dylan smiling in a blue button-up shirt, in front of long green leaves" width={394} loading="eager" />
+        <span class="tape"></span><span class="tape"></span><span class="tape"></span><span class="tape"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section id="background" aria-labelledby="story" class="prose">
+      <h2 id="story">How I got here</h2>
+      <p>
+        I studied computer science at Worcester Polytechnic Institute and stayed for a master’s in data science. Along
+        the way I automated spreadsheets for a semiconductor sales team, taught programming online, and led a customer
+        segmentation project for an insurance company.
+      </p>
+      <p>
+        That’s still what I enjoy most: taking something complicated and turning it into a tool that makes someone’s day
+        shorter. These days I lead data transformations at Wingbrace.
+      </p>
+      <h2 id="how-i-work">How I work</h2>
+      <p>
+        I like to ship a solid first version, measure what matters, and refine it with the people who use it. When
+        something’s unclear, I prototype quickly, check my assumptions, then harden it with tests, types and good
+        defaults. I care a lot about the last 10%.
+      </p>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title" class="mt-24">
+      <h2 id="skills-title" class="mb-8 text-4xl md:text-5xl">What I use, and where</h2>
+      <ul>
+        {skills.map((s) => (
+          <li class="grid gap-x-12 gap-y-3 border-t border-line py-6 md:grid-cols-[17rem_1fr]">
+            <h3 class="text-2xl">{s.name}</h3>
+            <div>
+              <Tags tags={s.tools} />
+              <p class="mt-3 text-muted">{s.where}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="community" aria-labelledby="community-title" class="mt-24">
+      <h2 id="community-title" class="mb-8 text-4xl md:text-5xl">Showing up</h2>
+      <ul class="grid gap-x-14 gap-y-12 sm:grid-cols-2">
+        {community.map(({ data }) => (
+          <li>
+            <p class="figure painted">
+              <span class="font-display text-4xl font-bold tracking-tight">{data.figure}</span>
+              <span class="font-medium">{data.unit}</span>
+            </p>
+            <h3 class="mt-4 text-2xl">{data.title}</h3>
+            <p class="text-muted">{data.org}, {data.year}</p>
+            <p class="mt-2 max-w-md">{data.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="off-the-clock" aria-labelledby="off-title" class="prose mt-24">
+      <h2 id="off-title">Off the clock</h2>
+      <p>
+        I played baseball for over ten years, finishing with two seasons on WPI’s varsity team. Then I walked on to
+        varsity rowing as a senior and learned what hard work looks like all over again.
+      </p>
+      <p>
+        I speak some Mandarin, with limited working proficiency. In college I spent five weeks on a research project with
+        colleagues in Hangzhou, China, running surveys, interviews and a focus group on how students there find jobs.
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .about-hero { position: relative; }
+  .photo-wrap { pointer-events: none; margin-top: -1rem; margin-bottom: 4rem; }
+  .photo { position: relative; width: min(16rem, 70vw); rotate: 2deg; margin-inline: 1.5rem; }
+  .photo :global(img) { width: 100%; height: auto; box-shadow: 0 6px 20px rgb(29 30 29 / 0.25); }
+  .tape {
+    position: absolute;
+    width: 5rem;
+    height: 1.9rem;
+    background: rgb(214 203 230 / 0.88);
+  }
+  .tape:nth-of-type(1) { top: -0.7rem; left: -2rem; rotate: -45deg; }
+  .tape:nth-of-type(2) { top: -0.7rem; right: -2rem; rotate: 45deg; }
+  .tape:nth-of-type(3) { bottom: -0.7rem; left: -2rem; rotate: 45deg; }
+  .tape:nth-of-type(4) { bottom: -0.7rem; right: -2rem; rotate: -45deg; }
+  @media (min-width: 64rem) {
+    .about-hero :global(h1), .about-hero :global(h1 + p) { max-width: 34rem; }
+    .photo-wrap { position: absolute; inset: 4rem 0 auto; margin-block: 0; display: flex; justify-content: flex-end; }
+    .photo { width: 20rem; margin-right: 3rem; }
+    #background { min-height: 14rem; }
+  }
+  .figure {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    width: fit-content;
+    padding: 0.5rem 2.25rem 0.65rem 1.1rem;
+    border-radius: 0.4rem 4rem 4rem 0.4rem;
+  }
+</style>

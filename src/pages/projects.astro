@@ -1,0 +1,13 @@
+---
+import Hero from "../components/Hero.astro";
+import ProjectRow from "../components/ProjectRow.astro";
+import Base from "../layouts/Base.astro";
+import { getPage } from "../lib/pages";
+import { getProjects } from "../lib/projects";
+
+const projects = await getProjects();
+---
+<Base page={await getPage("/projects")}>
+  <Hero title="Projects" lede="Data models, AI tools and apps, with clear thinking underneath and a careful interface on top." stroke="58%" />
+  <div class="wrap">{projects.map((p) => <ProjectRow project={p} />)}</div>
+</Base>

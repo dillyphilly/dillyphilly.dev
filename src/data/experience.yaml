@@ -1,0 +1,92 @@
+# Sorted by start date on the site. List each company's newest role first. `id` doubles as the link target, e.g. /experience#socotec
+- id: wingbrace
+  company: Wingbrace
+  location: Lincoln, Massachusetts
+  roles:
+    - title: Tech Lead, Data Transformations
+      start: Nov 2026
+      end: Present
+      points:
+        - Manage a team of 5 developers delivering 2 app versions in parallel.
+        - Rearchitecting the data pipeline to deliver across multiple environments and contexts.
+    - title: Software Engineer
+      start: Mar 2026
+      end: Present
+      points:
+        - Converted a Python ETL pipeline to column-based operations, cutting its run time from 4 minutes to 0.2 seconds.
+        - Led development of Lando plugins, an internal project that adds custom tooling to Lando for container orchestration.
+        - Lead Knowledge Exchange, creating the forms, automations and resources behind several company-wide meetings.
+  tags: [Python, Vue, Docker, CI/CD]
+
+- id: "5280"
+  company: 5280 Auto Hail Repair & Collision Center
+  location: Englewood, Colorado (hybrid)
+  roles:
+    - title: Web & Mobile Application Developer
+      kind: Contract
+      start: Jun 2025
+      end: Feb 2026
+      points:
+        - Designed a full-stack app connecting employees and customers, with a React Native front end and Django backend.
+        - Built the REST APIs, database models and CI/CD pipelines for repair scheduling and quoting.
+        - New repairs are processed faster and take less time overall, saving shops time and money.
+  tags: [React Native, Django, PostgreSQL, CI/CD]
+  projects: [monkey-wrench]
+
+- id: socotec
+  company: SOCOTEC
+  location: Boston, Massachusetts (remote)
+  roles:
+    - title: AI Software Engineer
+      kind: Part-time
+      start: Oct 2024
+      end: Jun 2025
+      points:
+        - Built a Document QA Agent serving 14,000+ employees, with automated summaries and Excel table generation.
+        - Developed BlueGen Inspect, a mobile app that turns speech into reports and saves 6 hours of writing per report.
+        - Led user experience for Conflict Check, a web app for 150+ users that automated client lead processing and cut delays by 48 hours.
+  tags: [LangGraph, AWS, React, React Native, Django, Figma]
+  projects: [document-qa-agent, bluegen-inspect]
+
+- id: hanover
+  company: The Hanover Insurance Group
+  location: Worcester, Massachusetts (hybrid)
+  roles:
+    - title: Data Science Consultant
+      kind: Contract
+      start: Aug 2024
+      end: Dec 2024
+      points:
+        - Led 5 months of development on an enterprise customer segmentation model.
+        - Reduced and normalized over 1,500 features, then segmented 5 million+ customer data points into 5 personas.
+        - Received WPI's Bronze Graduate Qualifying Project Award, and Team MVP for project management.
+  tags: [Python, Machine learning, Azure]
+  projects: [customer-segmentation]
+
+- id: harper-and-two
+  company: Harper & Two
+  location: Signal Hill, California (remote)
+  roles:
+    - title: Python ETL Engineer
+      kind: Contract
+      start: Aug 2024
+      end: Oct 2024
+      points:
+        - Delivered an end-to-end Python desktop app that automates the client's Excel commissions process.
+        - Reduced costs 3x, going from 3 accountants to 1 system administrator.
+        - Led bi-weekly stakeholder meetings and documented installation and maintenance in full.
+  tags: [Python, PyQt, Excel]
+
+- id: taarcom
+  company: TAARCOM, Inc.
+  location: Santa Clara, California
+  roles:
+    - title: Python ETL Engineer
+      kind: Internship
+      start: Jun 2022
+      end: Aug 2024
+      points:
+        - Delivered 3 PyQt applications that automate Excel workflows and generate business insights.
+        - Redesigned the company website as a solo project.
+        - Learned the ins and outs of Silicon Valley's semiconductor business.
+  tags: [Python, PyQt, pandas, Web design]

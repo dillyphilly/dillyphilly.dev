@@ -1,0 +1,32 @@
+- id: maui
+  order: 1
+  title: Maui Strong Fundraiser
+  org: Maui United Way
+  year: "2023"
+  figure: $2,300
+  unit: raised
+  text: Co-organized three days of selling homemade Hawaiian food at WPI after the Lahaina wildfires. All proceeds went to Maui United Way.
+- id: nmdp
+  order: 2
+  title: Be the Match on the Quad
+  org: NMDP
+  year: "2022"
+  figure: 500+
+  unit: potential donors
+  text: Lead organizer of a campus event with 100+ volunteers that signed up potential stem-cell donors for cancer patients.
+- id: beds
+  order: 3
+  title: Bed building for Worcester families
+  org: Sleep in Heavenly Peace
+  year: "2022"
+  figure: 30+
+  unit: families
+  text: Organized build days and deliveries that provided twin beds to Worcester families in need.
+- id: lancerhacks
+  order: 4
+  title: LancerHacks
+  org: Saint Francis High School
+  year: "2020"
+  figure: 200+
+  unit: attendees
+  text: Co-organized the school's first 12-hour hackathon. It has since grown into a 24-hour event.

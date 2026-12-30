@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "@fontsource-variable/instrument-sans/wght.css";
+@import "@fontsource/shantell-sans/latin-500.css";
+
+@theme {
+  --color-ash: #1d1e1d;
+  --color-royal: #7851a9;
+  --color-chartreuse: #d1e25b;
+  --color-tangerine: #ffa472;
+  --color-umber: #856648;
+  --color-ghost: #f8f8ff;
+  --color-muted: #5a5c5e;
+  --color-line: #d9d9e3;
+
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-hand: "Shantell Sans", cursive;
+
+  --ease-brush: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- Paint: each color and the ink that's readable on it ---------- */
+[data-paint="ash"] { --paint: var(--color-ash); --on-paint: var(--color-ghost); }
+[data-paint="royal"] { --paint: var(--color-royal); --on-paint: var(--color-ghost); }
+[data-paint="chartreuse"] { --paint: var(--color-chartreuse); --on-paint: var(--color-ash); }
+[data-paint="tangerine"] { --paint: var(--color-tangerine); --on-paint: var(--color-ash); }
+[data-paint="umber"] { --paint: var(--color-umber); --on-paint: var(--color-ghost); }
+[data-paint="ghost"] { --paint: var(--color-ghost); --on-paint: var(--color-ash); }
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-top: 6rem;
+    background: var(--color-ghost);
+  }
+  body {
+    @apply bg-ghost font-sans text-ash antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  h1, h2, h3 {
+    @apply font-display;
+    font-weight: 750;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p, li { text-wrap: pretty; }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+@utility painted {
+  background: var(--paint);
+  color: var(--on-paint);
+}
+
+/* A text link that gets a brush underline. */
+@utility link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  &:hover { text-decoration-thickness: 5px; }
+}
+
+/* ---------- The painted header: its last stroke stops partway ---------- */
+.stroke-end {
+  height: clamp(2.25rem, 6vw, 4.5rem);
+  width: var(--stroke-width, 64%);
+  margin: -2px 0 0 -1rem; /* hides the tilted left edge */
+  background: var(--paint);
+  border-radius: 0 999px 999px 0;
+  transform: rotate(-0.6deg);
+  transform-origin: top left;
+}
+
+/* ---------- Long-form project text ---------- */
+.prose {
+  max-width: 38rem;
+  & h2 { font-size: 1.625rem; margin-top: 2.5rem; }
+  & h2:first-child { margin-top: 0; }
+  & p { margin-top: 0.75rem; }
+  & section + section { margin-top: 3rem; }
+}
+
+/* ---------- Page transition: the next page is brushed on in four strokes ----------
+   Native cross-document view transitions, so there's no router and no script.
+   Browsers without support simply navigate. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+.site-header { view-transition-name: site-header; }
+.tab-bar { view-transition-name: tab-bar; }
+
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  --stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Crect width='1200' height='200' rx='90' ry='100'/%3E%3C/svg%3E");
+  mask-image: var(--stroke), var(--stroke), var(--stroke), var(--stroke);
+  mask-repeat: no-repeat;
+  /* Strokes are wider than the screen and overlap, so no seams are left. */
+  mask-size: 124% 34%;
+  animation: brush-on 450ms var(--ease-brush) both;
+}
+
+/* With a 124% wide mask, x: 50% covers the page, 517% sits just off the left
+   edge and -417% just off the right. */
+@keyframes brush-on {
+  0% { mask-position: 517% -4%, -417% 33%, 517% 67%, -417% 104%; }
+  55% { mask-position: 50% -4%, 50% 33%, 517% 67%, -417% 104%; }
+  100% { mask-position: 50% -4%, 50% 33%, 50% 67%, 50% 104%; }
+}
+
+/* ---------- Home: strokes paint themselves in once ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .paint-in {
+    animation: paint-in 600ms var(--ease-brush) backwards;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+  @keyframes paint-in {
+    from { transform: translateX(100%); }
+  }
+}
+
+@media print {
+  .no-print { display: none !important; }
+}
