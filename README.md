@@ -33,7 +33,7 @@ brush-stroke page transition.
 
 ## Hosting
 
-Cloudflare builds and serves dillyphilly.dev: build command `npm run build`, output directory `dist`. Redirects for old
-URLs live in `public/_redirects`.
+Cloudflare deploys `main` to dillyphilly.dev with `npx wrangler deploy`. `wrangler.jsonc` tells it to build the site and
+serve `dist/` as static files. Redirects for old URLs live in `public/_redirects`.
 
 Vercel only redirects its `*.vercel.app` addresses to dillyphilly.dev (`vercel.json`).
