@@ -1,0 +1,20 @@
+---
+interface Props {
+  title: string;
+  lede?: string;
+  /** How far the last brush stroke reaches, e.g. "64%". */
+  stroke?: string;
+}
+const { title, lede, stroke = "64%" } = Astro.props;
+---
+<div class="mb-14 md:mb-20" style={`--stroke-width: ${stroke}`}>
+  <div class="painted">
+    <div class="wrap pt-12 pb-4 md:pt-20 md:pb-6">
+      <slot name="before" />
+      <h1 class="max-w-4xl text-[clamp(2.4rem,12vw,3rem)] wrap-break-word md:text-7xl">{title}</h1>
+      {lede && <p class="mt-5 max-w-2xl text-lg md:text-xl">{lede}</p>}
+      <slot />
+    </div>
+  </div>
+  <div class="stroke-end" aria-hidden="true"></div>
+</div>

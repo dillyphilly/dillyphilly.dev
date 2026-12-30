@@ -1,0 +1,22 @@
+---
+/** The six-dot ring from the site icon. */
+interface Props { size?: number }
+const { size = 34 } = Astro.props;
+const dots = ["umber", "ghost", "ash", "royal", "chartreuse", "tangerine"];
+---
+<svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
+  <circle cx="50" cy="50" r="50" fill="var(--color-ash)" />
+  {dots.map((c, i) => {
+    const a = (-90 + i * 60) * (Math.PI / 180);
+    return (
+      <circle
+        cx={(50 + 29 * Math.cos(a)).toFixed(1)}
+        cy={(50 + 29 * Math.sin(a)).toFixed(1)}
+        r="10.5"
+        fill={`var(--color-${c})`}
+        stroke={c === "ash" ? "#8b8d8b" : "none"}
+        stroke-width="1.5"
+      />
+    );
+  })}
+</svg>

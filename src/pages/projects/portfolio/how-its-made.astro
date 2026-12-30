@@ -1,0 +1,109 @@
+---
+import note from "../../../assets/paint-in-note.svg?raw";
+import Hero from "../../../components/Hero.astro";
+import { nav, resume } from "../../../data/nav";
+import Base from "../../../layouts/Base.astro";
+import { getPage } from "../../../lib/pages";
+
+const colors = [
+  { ...nav[0]!, name: "Ash black" },
+  { ...nav[1]!, name: "Chartreuse" },
+  { ...nav[2]!, name: "Tangerine" },
+  { ...nav[3]!, name: "Royal purple" },
+  { ...resume, name: "Umber" },
+  { ...nav[4]!, name: "Ghost white" },
+];
+---
+<Base page={await getPage("/projects/portfolio/how-its-made")}>
+  <article>
+    <Hero title="How it’s made" lede="This site is a palette. Every page owns a color, and moving between pages paints the next one on." stroke="68%">
+      <p slot="before" class="mb-6"><a class="link" href="/projects">All projects</a></p>
+    </Hero>
+
+    <div class="wrap">
+      <section id="colors" aria-labelledby="colors-title">
+        <h2 id="colors-title" class="text-4xl">Six colors, six places</h2>
+        <ul class="mt-8 grid gap-2">
+          {colors.map((c, i) => (
+            <li class="swatch painted" data-paint={c.paint} style={`width: ${100 - ((i * 37) % 41)}%`}>
+              <strong class="font-display text-xl">{c.name}</strong> <span>{c.label}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="prose mt-8">
+          <p>
+            A page declares its color once. Two CSS variables follow from it, the paint and the ink that’s readable on top,
+            and every painted thing on the page uses them. Body text always sits on ghost white, so nothing long is ever
+            read on a loud background.
+          </p>
+        </div>
+      </section>
+
+      <div class="prose mt-16">
+        <section id="brush" aria-labelledby="brush-title">
+          <h2 id="brush-title">The brush stroke</h2>
+          <p>
+            Follow a link and four strokes sweep across the screen in alternating directions, painting on the next page. It
+            takes under half a second.
+          </p>
+          <p>
+            The first version of this site did that with a canvas, a hand-written easing solver and a router that held the old
+            page back while the paint dried. It looked great, and it took about three seconds. Now it’s a CSS mask on the
+            browser’s own view transitions. There’s no script to load, browsers that don’t support it just change pages, and
+            it’s off for anyone who prefers reduced motion.
+          </p>
+        </section>
+
+        <section id="palette" aria-labelledby="palette-title">
+          <h2 id="palette-title">The palette</h2>
+          <p>
+            Navigation used to hide inside a palette in the corner, with this note pointing at it. If a menu needs a note, it
+            isn’t much of a menu. The dots now sit next to their labels where you can see them, and the one you’re on gets
+            painted out into a stroke. I kept the note.
+          </p>
+          <div class="note" role="img" aria-label="A handwritten note reading “Paint-in Navigation”, with an arrow" set:html={note} />
+        </section>
+
+        <section id="content" aria-labelledby="content-title">
+          <h2 id="content-title">Typed content</h2>
+          <p>
+            Projects are Markdown files, and jobs are entries in a YAML file. Zod checks both when the site builds, so a missing
+            date or a mistyped project fails the build instead of reaching you. The home page, experience page and résumé
+            all read from the same entries.
+          </p>
+        </section>
+
+        <section id="stack" aria-labelledby="stack-title">
+          <h2 id="stack-title">The stack</h2>
+          <p>
+            Astro turns it all into plain HTML, with TypeScript, Tailwind for styling, and share images drawn at build time.
+            The only JavaScript fetches pages a moment early when you point at a link, copies my email address, and opens the
+            print dialog. Everything can be read without it.
+          </p>
+        </section>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .swatch {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    column-gap: 1rem;
+    min-width: min(100%, 17rem);
+    padding: 0.8rem 2rem 0.9rem 1.25rem;
+    border-radius: 0.4rem 4rem 4rem 0.4rem;
+  }
+  .swatch[data-paint="ghost"] { box-shadow: inset 0 0 0 1.5px var(--color-ash); }
+  .note {
+    width: 11rem;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: var(--color-ash);
+    border-radius: 0.4rem;
+  }
+  .note :global(svg) { width: 100%; height: auto; }
+</style>

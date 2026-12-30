@@ -1,0 +1,24 @@
+- id: chipotle
+  order: 1
+  title: Restaurant Crew Member
+  company: Chipotle Mexican Grill
+  dates: Aug 2019 – Aug 2020, and Jan – Mar 2026
+  note: Burritos. Hard work. Friendships. Officially, Burrito Engineering.
+- id: idtech
+  order: 2
+  title: Online Programming Instructor
+  company: iD Tech
+  dates: May – Jun 2022
+  note: Taught Java, JavaScript and Python lessons online.
+- id: wpi-events
+  order: 3
+  title: Event Staff
+  company: Worcester Polytechnic Institute
+  dates: Aug 2021 – May 2022
+  note: Ran home sports events, from sweeping the court to operating the live stream.
+- id: math-enrichment
+  order: 4
+  title: Mathematics Tutor
+  company: Math Enrichment
+  dates: Jun – Aug 2018
+  note: Tutored elementary math and English, including 100+ volunteer hours.

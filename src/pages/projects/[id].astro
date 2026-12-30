@@ -1,0 +1,53 @@
+---
+import { render } from "astro:content";
+import BlockCircle from "../../components/BlockCircle.astro";
+import Flow from "../../components/Flow.astro";
+import Hero from "../../components/Hero.astro";
+import Tags from "../../components/Tags.astro";
+import Base from "../../layouts/Base.astro";
+import { getPage } from "../../lib/pages";
+import { getProjects, projectHref } from "../../lib/projects";
+
+export async function getStaticPaths() {
+  const all = await getProjects();
+  return all
+    .map((project, i) => ({ params: { id: project.id }, props: { project, next: all[(i + 1) % all.length]! } }))
+    .filter(({ props }) => !props.project.data.page);
+}
+
+const { project, next } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+---
+<Base page={await getPage(projectHref(project))}>
+  <article>
+    <Hero title={data.title} lede={data.summary} stroke="46%">
+      <p slot="before" class="mb-6"><a class="link" href="/projects">All projects</a></p>
+    </Hero>
+    <div class="wrap">
+      {data.flow && <Flow steps={data.flow} />}
+      <div class="mt-14 grid gap-x-16 gap-y-12 md:grid-cols-[1fr_17rem]">
+        <div class="prose"><Content /></div>
+        <aside aria-label="Project details" class="order-first flex flex-col gap-7 md:order-none">
+          <p>
+            <span class="block font-display text-5xl font-bold tracking-tight">{data.figure.value}</span>
+            <span class="mt-1 block">{data.figure.label}</span>
+          </p>
+          <dl class="grid gap-4">
+            <div><dt class="text-sm text-muted">For</dt><dd class="font-semibold">{data.client}</dd></div>
+            <div><dt class="text-sm text-muted">When</dt><dd class="font-semibold">{data.year}</dd></div>
+          </dl>
+          <Tags tags={data.tags} />
+          {data.link && <p><a class="link" href={data.link.href}>{data.link.label}</a></p>}
+        </aside>
+        {project.id === "mc-playground" && <BlockCircle />}
+      </div>
+    </div>
+  </article>
+  <nav aria-label="Next project" class="wrap mt-24">
+    <a href={projectHref(next)} class="group block border-t border-line pt-8">
+      <span class="block text-muted">Next project</span>
+      <span class="mt-1 block font-display text-3xl font-bold tracking-tight decoration-[3px] underline-offset-[6px] group-hover:underline md:text-4xl">{next.data.title}</span>
+    </a>
+  </nav>
+</Base>

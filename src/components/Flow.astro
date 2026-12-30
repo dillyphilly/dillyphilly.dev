@@ -1,0 +1,37 @@
+---
+interface Props { steps: string[] }
+const { steps } = Astro.props;
+---
+<ol class="flow" aria-label="How it works, step by step">
+  {steps.map((s) => <li class="painted">{s}</li>)}
+</ol>
+
+<style>
+  .flow { display: grid; gap: 0.5rem; }
+  li {
+    display: flex;
+    align-items: center;
+    min-height: 5rem;
+    padding: 0.75rem 2.5rem 0.75rem 1.5rem;
+    border-radius: 0.4rem 4rem 4rem 0.4rem;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  /* Side by side, each stroke tucks under the one before it. */
+  @media (min-width: 48rem) {
+    .flow { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; }
+    li {
+      position: relative;
+      min-height: 7rem;
+      border-right: 6px solid var(--color-ghost);
+    }
+    li + li { margin-left: -3rem; padding-left: 4.5rem; }
+    li:nth-child(1) { z-index: 4; }
+    li:nth-child(2) { z-index: 3; }
+    li:nth-child(3) { z-index: 2; }
+    li:nth-child(4) { z-index: 1; }
+  }
+</style>

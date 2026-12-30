@@ -1,0 +1,15 @@
+---
+import { profile } from "../data/profile";
+---
+<footer class="no-print mt-24 bg-ash pt-12 pb-32 text-ghost lg:pb-12">
+  <div class="wrap flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
+    <p class="font-display text-2xl font-bold tracking-tight">
+      <a class="link" href={`mailto:${profile.email}`}>{profile.email}</a>
+    </p>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2">
+      <li><a class="link" href={profile.linkedin}>LinkedIn</a></li>
+      <li><a class="link" href="/resume">Résumé</a></li>
+      <li><a class="link" href="/projects/portfolio/how-its-made">How this site is made</a></li>
+    </ul>
+  </div>
+</footer>

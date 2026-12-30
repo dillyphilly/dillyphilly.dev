@@ -1,0 +1,75 @@
+---
+import Hero from "../components/Hero.astro";
+import { profile } from "../data/profile";
+import Base from "../layouts/Base.astro";
+import { getPage } from "../lib/pages";
+---
+<Base page={await getPage("/contact")}>
+  <Hero title="Say hello." lede={`Email is the fastest way to reach me. I’m in ${profile.location}, on ${profile.timezone}.`} stroke="0%" />
+  <div class="-mt-14 md:-mt-20">
+    <ul class="grid gap-3">
+      <li>
+        <a class="stroke painted" data-paint="ash" style="--reach: 86%" href={`mailto:${profile.email}`}>
+          <span class="text-sm font-medium">Email</span>
+          <span class="big">{profile.email}</span>
+        </a>
+      </li>
+      <li>
+        <a class="stroke painted" data-paint="royal" style="--reach: 66%" href={profile.linkedin}>
+          <span class="text-sm font-medium">LinkedIn</span>
+          <span class="big">in/dillyphilly</span>
+        </a>
+      </li>
+      <li>
+        <a class="stroke painted" data-paint="umber" style="--reach: 74%" href="/resume">
+          <span class="text-sm font-medium">Résumé</span>
+          <span class="big">Read or print it</span>
+        </a>
+      </li>
+    </ul>
+    <p class="wrap mt-6">
+      <button id="copy-email" type="button" hidden class="link cursor-pointer" data-email={profile.email}>Copy email address</button>
+      <span id="copy-status" role="status" class="ml-3 text-muted"></span>
+    </p>
+  </div>
+</Base>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("#copy-email");
+  const status = document.querySelector<HTMLElement>("#copy-status");
+  if (button && status && navigator.clipboard) {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.email ?? "");
+        status.textContent = "Copied";
+      } catch {
+        status.textContent = "Couldn’t copy. Select the address above instead.";
+      }
+    });
+  }
+</script>
+
+<style>
+  .stroke {
+    display: block;
+    width: var(--reach);
+    min-width: min(92vw, 24rem);
+    /* Line the text up with the page column while the paint bleeds left. */
+    padding: 1.1rem 3.5rem 1.35rem max(clamp(1.25rem, 4vw, 2.5rem), calc((100vw - 72rem) / 2 + 2.5rem));
+    border-radius: 0 999px 999px 0;
+    line-height: 1.25;
+  }
+  .big {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 4.6vw, 3rem);
+    font-weight: 750;
+    letter-spacing: -0.02em;
+  }
+  .stroke:focus-visible { border-radius: 0 999px 999px 0; outline-color: var(--color-ash); }
+  @media (prefers-reduced-motion: no-preference) {
+    .stroke { transition: width 250ms var(--ease-brush); }
+    .stroke:hover { width: calc(var(--reach) + 2rem); }
+  }
+</style>

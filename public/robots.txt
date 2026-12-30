@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dillyphilly.dev/sitemap-index.xml

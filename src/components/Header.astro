@@ -1,0 +1,25 @@
+---
+import { nav, resume } from "../data/nav";
+import { profile } from "../data/profile";
+import Palette from "./Palette.astro";
+import NavLink from "./NavLink.astro";
+
+interface Props { path: string }
+const { path } = Astro.props;
+---
+<header class="site-header no-print sticky top-0 z-20 border-b border-line bg-ghost">
+  <div class="wrap flex h-16 items-center justify-between gap-6">
+    <a href="/" class="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight">
+      <Palette />
+      {profile.name}
+    </a>
+    <div class="flex items-center gap-1">
+      <nav aria-label="Main" class="hidden lg:block">
+        <ul class="flex gap-1">
+          {nav.map((item) => <li><NavLink item={item} path={path} /></li>)}
+        </ul>
+      </nav>
+      <NavLink item={resume} path={path} />
+    </div>
+  </div>
+</header>
