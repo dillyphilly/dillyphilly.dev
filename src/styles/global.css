@@ -101,10 +101,8 @@
 
 /* ---------- Page transition: the next page is brushed on in four strokes ----------
    Native cross-document view transitions, so there's no router and no script.
-   Browsers without support simply navigate. */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-}
+   Browsers without support simply navigate. The rule that turns them on is inline
+   in Base.astro. */
 
 .site-header { view-transition-name: site-header; }
 .tab-bar { view-transition-name: tab-bar; }
