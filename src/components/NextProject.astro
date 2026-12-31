@@ -1,0 +1,13 @@
+---
+import { getProjects, projectHref } from "../lib/projects";
+
+interface Props { after: string }
+const all = await getProjects();
+const next = all[(all.findIndex((p) => p.id === Astro.props.after) + 1) % all.length]!;
+---
+<nav aria-label="Next project" class="wrap mt-24">
+  <a href={projectHref(next)} class="group block border-t border-line pt-8">
+    <span class="block text-muted">Next project</span>
+    <span class="mt-1 block font-display text-3xl font-bold tracking-tight decoration-[3px] underline-offset-[6px] group-hover:underline md:text-4xl">{next.data.title}</span>
+  </a>
+</nav>

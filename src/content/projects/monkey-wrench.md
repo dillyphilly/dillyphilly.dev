@@ -24,7 +24,7 @@ A repair passes through several departments, and everyone involved needs to know
 
 ## Where it started
 
-I built a full-stack app for 5280 with a React Native front end, a Django REST backend and a relational database. I designed the app, modeled the data, built the APIs and set up the CI/CD pipelines. New repairs were processed faster and overall repair times went down.
+My buddy [Gus](https://gusmontana.com/) and I built a full-stack app for 5280, with web and mobile front ends, a Django REST backend and a relational database. Gus worked on the web front end while I worked on the React Native mobile front end, and we shared the rest, including design, planning and the backend. New repairs were processed faster and overall repair times went down.
 
 ## Where it is now
 

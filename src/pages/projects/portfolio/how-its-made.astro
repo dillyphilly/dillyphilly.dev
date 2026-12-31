@@ -1,6 +1,6 @@
 ---
-import note from "../../../assets/paint-in-note.svg?raw";
 import Hero from "../../../components/Hero.astro";
+import NextProject from "../../../components/NextProject.astro";
 import Shots from "../../../components/Shots.astro";
 import { nav, resume } from "../../../data/nav";
 import Base from "../../../layouts/Base.astro";
@@ -62,11 +62,10 @@ const colors = [
         <section id="palette" aria-labelledby="palette-title">
           <h2 id="palette-title">The palette</h2>
           <p>
-            Navigation used to hide inside a palette in the corner, with this note pointing at it. If a menu needs a note, it
+            Navigation used to hide inside a palette in the corner, with a handwritten note pointing at it. If a menu needs a note, it
             isn’t much of a menu. The dots now sit next to their labels where you can see them, and the one you’re on gets
-            painted out into a stroke. I kept the note.
+            painted out into a stroke. The note still sits on the home page.
           </p>
-          <div class="note" role="img" aria-label="A handwritten note reading “Paint-in Navigation”, with an arrow" set:html={note} />
         </section>
 
         <section id="content" aria-labelledby="content-title">
@@ -94,6 +93,7 @@ const colors = [
       </section>
     </div>
   </article>
+  <NextProject after="portfolio" />
 </Base>
 
 <style>
@@ -108,12 +108,4 @@ const colors = [
     border-radius: 0.4rem 4rem 4rem 0.4rem;
   }
   .swatch[data-paint="ghost"] { box-shadow: inset 0 0 0 1.5px var(--color-ash); }
-  .note {
-    width: 11rem;
-    margin-top: 1.5rem;
-    padding: 1rem;
-    background: var(--color-ash);
-    border-radius: 0.4rem;
-  }
-  .note :global(svg) { width: 100%; height: auto; }
 </style>
