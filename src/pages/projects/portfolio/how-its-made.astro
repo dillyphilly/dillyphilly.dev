@@ -26,11 +26,6 @@ const colors = [
     </Hero>
 
     <div class="wrap">
-      <section aria-labelledby="action-title" class="mb-16">
-        <h2 id="action-title" class="mb-8 text-4xl">In action</h2>
-        <Shots shots={shots} />
-      </section>
-
       <section id="colors" aria-labelledby="colors-title">
         <h2 id="colors-title" class="text-4xl">Six colors, six places</h2>
         <ul class="mt-8 grid gap-2">
@@ -92,6 +87,11 @@ const colors = [
           </p>
         </section>
       </div>
+
+      <section aria-labelledby="action-title" class="mt-20">
+        <h2 id="action-title" class="mb-8 text-4xl">In action</h2>
+        <Shots shots={shots} />
+      </section>
     </div>
   </article>
 </Base>
