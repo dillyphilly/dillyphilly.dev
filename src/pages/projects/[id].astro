@@ -29,6 +29,7 @@ const { Content } = await render(project);
       <div class="mt-14 grid gap-x-16 gap-y-12 md:grid-cols-[1fr_17rem]">
         <div class="prose"><Content /></div>
         <aside aria-label="Project details" class="order-first flex flex-col gap-7 md:order-none">
+          {data.logo && <img src={data.logo} alt={`${data.title} logo`} width="96" height="96" class="size-24 rounded-2xl" />}
           <p>
             <span class="block font-display text-5xl font-bold tracking-tight">{data.figure.value}</span>
             <span class="mt-1 block">{data.figure.label}</span>

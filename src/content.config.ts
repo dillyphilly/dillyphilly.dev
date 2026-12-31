@@ -11,6 +11,8 @@ const projects = defineCollection({
     year: z.string(),
     order: z.number(),
     featured: z.boolean().default(false),
+    /** The project's own mark, a square SVG in public/logos. */
+    logo: z.string().startsWith("/logos/").optional(),
     /** The one number or phrase worth remembering. */
     figure: z.object({ value: z.string().max(12), label: z.string().max(60) }),
     /** What goes in, what happens, what comes out. */
