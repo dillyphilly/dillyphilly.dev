@@ -4,7 +4,6 @@ summary: A model that sorts millions of insurance customer records into five per
 client: The Hanover Insurance Group
 year: "2024"
 order: 8
-featured: true
 figure: { value: "5M+", label: "customer data points, 5 personas" }
 flow: ["1,500+ features", Reduce and normalize, 5 customer personas]
 tags: [Python, Machine learning, Dimensionality reduction, Azure]

@@ -4,6 +4,7 @@ summary: Block-by-block plans for circles, domes and pictures in Minecraft.
 client: Personal project
 year: 2025 – 2026
 order: 3
+featured: true
 logo: /logos/mc-playground.svg
 figure: { value: "222", label: blocks to match your pictures against }
 flow: [Pick a shape or picture, Preview the plan, Build it row by row]

@@ -4,6 +4,7 @@ summary: A home for plogging, picking up litter on a run, and a pouch to carry w
 client: Personal project
 year: "2026"
 order: 1
+featured: true
 logo: /logos/growch.svg
 figure: { value: "½ mile", label: of the Charles River cleaned every run }
 flow: [Run your route, Pick up litter, Leave it cleaner]

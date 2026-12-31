@@ -4,6 +4,7 @@ summary: A solitaire dice game for phones and computers, with a training mode th
 client: Personal project
 year: "2026"
 order: 2
+featured: true
 logo: /logos/double-shutter.svg
 figure: { value: "18 tiles", label: "to shut, one roll at a time" }
 flow: [Roll the dice, Shut tiles, Review your moves]

@@ -4,7 +4,6 @@ summary: An AI assistant that answers questions about company documents, summari
 client: SOCOTEC
 year: 2024 – 2025
 order: 6
-featured: true
 figure: { value: "14,000+", label: employees served }
 flow: [Company documents, LangGraph agent, Summaries and Excel tables]
 tags: [LangChain, LangGraph, AWS Bedrock, Chainlit, Python]
