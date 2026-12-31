@@ -27,6 +27,8 @@ fails the build. Keep `/resume` to one printed page.
 
 The bio on the About page and the introduction on the home page are written directly in `src/pages/`.
 
+Links to other sites open in a new tab. `src/middleware.ts` does that at build time, so write them as ordinary links.
+
 ## Colors
 
 Each page owns one color, set by `data-paint` and defined in `src/styles/global.css`. That file also holds the
