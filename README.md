@@ -19,6 +19,7 @@ Needs Node 22.23.4 or newer (`.nvmrc` pins the version).
 | Jobs | `src/data/experience.yaml` |
 | Earlier jobs, volunteering | `src/data/earlier.yaml`, `src/data/community.yaml` |
 | Projects | add or edit a Markdown file in `src/content/projects/` |
+| Project logos and screenshots | `public/logos/`, `src/assets/shots/`, then the project's `logo` and `shots` |
 | Page descriptions used in search and sharing | `src/lib/pages.ts` |
 
 The home page, experience page and résumé all read the same data. `src/content.config.ts` validates it, so a mistake

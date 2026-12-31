@@ -3,6 +3,7 @@ import { render } from "astro:content";
 import BlockCircle from "../../components/BlockCircle.astro";
 import Flow from "../../components/Flow.astro";
 import Hero from "../../components/Hero.astro";
+import Shots from "../../components/Shots.astro";
 import Tags from "../../components/Tags.astro";
 import Base from "../../layouts/Base.astro";
 import { getPage } from "../../lib/pages";
@@ -43,6 +44,12 @@ const { Content } = await render(project);
         </aside>
         {project.id === "mc-playground" && <BlockCircle />}
       </div>
+      {data.shots.length > 0 && (
+        <section aria-labelledby="action-title" class="mt-20">
+          <h2 id="action-title" class="mb-8 text-4xl">In action</h2>
+          <Shots shots={data.shots} />
+        </section>
+      )}
     </div>
   </article>
   <nav aria-label="Next project" class="wrap mt-24">

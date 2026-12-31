@@ -8,6 +8,7 @@ featured: true
 figure: { value: "5M+", label: "customer data points, 5 personas" }
 flow: ["1,500+ features", Reduce and normalize, 5 customer personas]
 tags: [Python, Machine learning, Dimensionality reduction, Azure]
+logo: /logos/hanover.png
 ---
 
 ## The problem

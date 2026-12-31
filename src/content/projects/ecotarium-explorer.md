@@ -7,6 +7,7 @@ order: 9
 figure: { value: "For all", label: "visitors, starting with accessibility" }
 flow: [Research, Design, Develop, Test]
 tags: [React Native, Node.js, Accessibility, User research]
+logo: /logos/ecotarium.png
 ---
 
 ## The problem

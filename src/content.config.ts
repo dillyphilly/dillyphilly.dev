@@ -4,14 +4,14 @@ import { z } from "astro/zod";
 
 const projects = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/projects" }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string().max(50),
     summary: z.string().max(180),
     client: z.string(),
     year: z.string(),
     order: z.number(),
     featured: z.boolean().default(false),
-    /** The project's own mark, a square SVG in public/logos. */
+    /** A square mark in public/logos: the project's own, or the client's. */
     logo: z.string().startsWith("/logos/").optional(),
     /** The one number or phrase worth remembering. */
     figure: z.object({ value: z.string().max(12), label: z.string().max(60) }),
@@ -19,6 +19,8 @@ const projects = defineCollection({
     flow: z.array(z.string().max(40)).min(2).max(4).optional(),
     tags: z.array(z.string()).max(6),
     link: z.object({ label: z.string(), href: z.url() }).optional(),
+    /** Screenshots of the real app, shown under the write-up. */
+    shots: z.array(z.object({ src: image(), alt: z.string().max(200), caption: z.string().max(100) })).default([]),
     /** Set when the project has its own hand-built page. */
     page: z.string().startsWith("/").optional(),
   }),
