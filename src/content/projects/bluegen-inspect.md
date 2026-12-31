@@ -4,7 +4,6 @@ summary: A mobile app that lets inspectors speak their findings and get a finish
 client: SOCOTEC
 year: 2024 – 2025
 order: 7
-featured: true
 figure: { value: "6 hours", label: less writing per report }
 flow: [Spoken notes, Whisper transcription, DOCX or PDF report]
 tags: [React Native, OpenAI Whisper, AWS, Node.js]

@@ -28,4 +28,4 @@ My buddy [Gus](https://gusmontana.com/) and I built a full-stack app for 5280, w
 
 ## Where it is now
 
-[monkeywrench.repair](https://monkeywrench.repair) has a clickable prototype of the car board. It shows the stage every car is in, and which ones are late or blocked. It runs on sample cars saved in your browser, and it's laid out for a computer screen.
+[monkeywrench.repair](https://monkeywrench.repair) isn't the app we made for 5280. It's the starting point for a more general version that any auto shop could use, with a clickable prototype of the car board. It shows the stage every car is in, and which ones are late or blocked. It runs on sample cars saved in your browser, and it's laid out for a computer screen.
