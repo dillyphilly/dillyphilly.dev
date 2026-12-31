@@ -8,6 +8,7 @@ featured: true
 figure: { value: "6 hours", label: less writing per report }
 flow: [Spoken notes, Whisper transcription, DOCX or PDF report]
 tags: [React Native, OpenAI Whisper, AWS, Node.js]
+logo: /logos/socotec.png
 ---
 
 ## The problem

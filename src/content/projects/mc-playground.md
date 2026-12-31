@@ -9,6 +9,16 @@ figure: { value: "222", label: blocks to match your pictures against }
 flow: [Pick a shape or picture, Preview the plan, Build it row by row]
 tags: [TypeScript, React, Algorithms]
 link: { label: Open Minecraft Playground, href: "https://dillyphilly.github.io/minecraftplayground/" }
+shots:
+  - src: ../../assets/shots/mc-playground/dome.png
+    alt: "A 3D model of a dome 31 blocks across with level 8 highlighted"
+    caption: "Domes, level by level and in 3D"
+  - src: ../../assets/shots/mc-playground/picture.png
+    alt: "A mushroom picture rebuilt from Minecraft blocks, with a list of the blocks needed"
+    caption: "Pictures, with a shopping list"
+  - src: ../../assets/shots/mc-playground/build.png
+    alt: "Build mode on row 9 of 17, saying where to place the next block"
+    caption: "Build it, one row at a time"
 ---
 
 ## The problem

@@ -8,6 +8,7 @@ featured: true
 figure: { value: "14,000+", label: employees served }
 flow: [Company documents, LangGraph agent, Summaries and Excel tables]
 tags: [LangChain, LangGraph, AWS Bedrock, Chainlit, Python]
+logo: /logos/socotec.png
 ---
 
 ## The problem

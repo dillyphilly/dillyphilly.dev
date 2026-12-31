@@ -9,6 +9,13 @@ figure: { value: "5 stages", label: "from check-in to pickup, on one board" }
 flow: [Check-in, Body and paint, Ready for pickup]
 tags: [TypeScript, React, Django, React Native, PostgreSQL]
 link: { label: Visit monkeywrench.repair, href: "https://monkeywrench.repair" }
+shots:
+  - src: ../../assets/shots/monkey-wrench/board.png
+    alt: "A board of sample cars in Check-in, Body, Paint, Reassembly and Ready columns, with late and blocked cars flagged"
+    caption: "Every car on one board, with late and blocked ones flagged"
+  - src: ../../assets/shots/monkey-wrench/car.png
+    alt: "Details for a sample car that is 2 days late, with its stages and a Move to Paint button"
+    caption: "Open a car to see its dates and move it on"
 ---
 
 ## The problem

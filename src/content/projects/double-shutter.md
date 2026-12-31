@@ -9,6 +9,16 @@ figure: { value: "18 tiles", label: "to shut, one roll at a time" }
 flow: [Roll the dice, Shut tiles, Review your moves]
 tags: [JavaScript, Game design, Algorithms, Cloudflare Workers]
 link: { label: Play Double Shutter, href: "https://doubleshutter.io" }
+shots:
+  - src: ../../assets/shots/double-shutter/play.png
+    alt: "A board mid-game with several tiles shut, the top row showing, and a roll of 8"
+    caption: "Shut tiles and uncover the top row"
+  - src: ../../assets/shots/double-shutter/training.png
+    alt: "Training mode with a chart showing a 7.8% win chance, up 1.8 points, and an undo button"
+    caption: "Training mode tracks your odds"
+  - src: ../../assets/shots/double-shutter/tutorial.png
+    alt: "The first tutorial card above a board of tiles 1 to 9 and a Roll button"
+    caption: "A tutorial on the real board"
 ---
 
 ## The game

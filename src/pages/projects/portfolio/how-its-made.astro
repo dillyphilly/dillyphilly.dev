@@ -1,9 +1,13 @@
 ---
 import note from "../../../assets/paint-in-note.svg?raw";
 import Hero from "../../../components/Hero.astro";
+import Shots from "../../../components/Shots.astro";
 import { nav, resume } from "../../../data/nav";
 import Base from "../../../layouts/Base.astro";
 import { getPage } from "../../../lib/pages";
+import { getProjects } from "../../../lib/projects";
+
+const { logo, shots } = (await getProjects()).find((p) => p.id === "portfolio")!.data;
 
 const colors = [
   { ...nav[0]!, name: "Ash black" },
@@ -18,9 +22,15 @@ const colors = [
   <article>
     <Hero title="How it’s made" lede="This site is a palette. Every page owns a color, and moving between pages paints the next one on." stroke="68%">
       <p slot="before" class="mb-6"><a class="link" href="/projects">All projects</a></p>
+      {logo && <img src={logo} alt="dillyphilly.dev logo" width="72" height="72" class="mt-6 size-18 rounded-2xl" />}
     </Hero>
 
     <div class="wrap">
+      <section aria-labelledby="action-title" class="mb-16">
+        <h2 id="action-title" class="mb-8 text-4xl">In action</h2>
+        <Shots shots={shots} />
+      </section>
+
       <section id="colors" aria-labelledby="colors-title">
         <h2 id="colors-title" class="text-4xl">Six colors, six places</h2>
         <ul class="mt-8 grid gap-2">
