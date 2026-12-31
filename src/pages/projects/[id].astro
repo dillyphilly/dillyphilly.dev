@@ -1,6 +1,5 @@
 ---
 import { render } from "astro:content";
-import BlockCircle from "../../components/BlockCircle.astro";
 import Flow from "../../components/Flow.astro";
 import Hero from "../../components/Hero.astro";
 import Shots from "../../components/Shots.astro";
@@ -42,7 +41,6 @@ const { Content } = await render(project);
           <Tags tags={data.tags} />
           {data.link && <p><a class="link" href={data.link.href}>{data.link.label}</a></p>}
         </aside>
-        {project.id === "mc-playground" && <BlockCircle />}
       </div>
       {data.shots.length > 0 && (
         <section aria-labelledby="action-title" class="mt-20">
