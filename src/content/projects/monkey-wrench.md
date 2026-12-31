@@ -12,7 +12,7 @@ link: { label: Visit monkeywrench.repair, href: "https://monkeywrench.repair" }
 shots:
   - src: ../../assets/shots/monkey-wrench/board.png
     alt: "A board of sample cars in Check-in, Body, Paint, Reassembly and Ready columns, with late and blocked cars flagged"
-    caption: "Every car on one board, with late and blocked ones flagged"
+    caption: "Every car on one board, with late cars kept on top"
   - src: ../../assets/shots/monkey-wrench/car.png
     alt: "Details for a sample car that is 2 days late, with its stages and a Move to Paint button"
     caption: "Open a car to see its dates and move it on"
@@ -28,4 +28,4 @@ My buddy [Gus](https://gusmontana.com/) and I built a full-stack app for 5280, w
 
 ## Where it is now
 
-[monkeywrench.repair](https://monkeywrench.repair) isn't the app we made for 5280. It's the starting point for a more general version that any auto shop could use, with a clickable prototype of the car board. It shows the stage every car is in, and which ones are late or blocked. It runs on sample cars saved in your browser, and it's laid out for a computer screen.
+[monkeywrench.repair](https://monkeywrench.repair) isn't the app we made for 5280. It's the starting point for a more general version that any auto shop could use, with a clickable prototype of the car board. It shows the stage every car is in and which ones are late or blocked, and you can drag cars to move or reorder them. It runs on sample cars saved in your browser, and it's laid out for a computer screen.
