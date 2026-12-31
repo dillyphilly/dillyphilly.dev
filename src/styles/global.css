@@ -96,6 +96,7 @@
   & h2 { font-size: 1.625rem; margin-top: 2.5rem; }
   & h2:first-child { margin-top: 0; }
   & p { margin-top: 0.75rem; }
+  & a { @apply link; }
   & section + section { margin-top: 3rem; }
 }
 

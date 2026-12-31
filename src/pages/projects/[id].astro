@@ -2,6 +2,7 @@
 import { render } from "astro:content";
 import Flow from "../../components/Flow.astro";
 import Hero from "../../components/Hero.astro";
+import NextProject from "../../components/NextProject.astro";
 import Shots from "../../components/Shots.astro";
 import Tags from "../../components/Tags.astro";
 import Base from "../../layouts/Base.astro";
@@ -11,11 +12,11 @@ import { getProjects, projectHref } from "../../lib/projects";
 export async function getStaticPaths() {
   const all = await getProjects();
   return all
-    .map((project, i) => ({ params: { id: project.id }, props: { project, next: all[(i + 1) % all.length]! } }))
+    .map((project) => ({ params: { id: project.id }, props: { project } }))
     .filter(({ props }) => !props.project.data.page);
 }
 
-const { project, next } = Astro.props;
+const { project } = Astro.props;
 const { data } = project;
 const { Content } = await render(project);
 ---
@@ -50,10 +51,5 @@ const { Content } = await render(project);
       )}
     </div>
   </article>
-  <nav aria-label="Next project" class="wrap mt-24">
-    <a href={projectHref(next)} class="group block border-t border-line pt-8">
-      <span class="block text-muted">Next project</span>
-      <span class="mt-1 block font-display text-3xl font-bold tracking-tight decoration-[3px] underline-offset-[6px] group-hover:underline md:text-4xl">{next.data.title}</span>
-    </a>
-  </nav>
+  <NextProject after={project.id} />
 </Base>
