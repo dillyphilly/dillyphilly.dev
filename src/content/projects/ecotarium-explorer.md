@@ -3,7 +3,7 @@ title: EcoTarium Explorer
 summary: An accessible museum guide app, designed with visually impaired visitors in mind.
 client: EcoTarium, Worcester
 year: "2024"
-order: 5
+order: 9
 figure: { value: "For all", label: "visitors, starting with accessibility" }
 flow: [Research, Design, Develop, Test]
 tags: [React Native, Node.js, Accessibility, User research]

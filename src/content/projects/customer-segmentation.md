@@ -3,7 +3,7 @@ title: Customer Segmentation Model
 summary: A model that sorts millions of insurance customer records into five personas a business team can act on.
 client: The Hanover Insurance Group
 year: "2024"
-order: 3
+order: 8
 featured: true
 figure: { value: "5M+", label: "customer data points, 5 personas" }
 flow: ["1,500+ features", Reduce and normalize, 5 customer personas]

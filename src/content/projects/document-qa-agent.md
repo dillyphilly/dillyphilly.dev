@@ -3,7 +3,7 @@ title: Document QA Agent
 summary: An AI assistant that answers questions about company documents, summarizes them, and turns them into Excel tables.
 client: SOCOTEC
 year: 2024 – 2025
-order: 1
+order: 6
 featured: true
 figure: { value: "14,000+", label: employees served }
 flow: [Company documents, LangGraph agent, Summaries and Excel tables]

@@ -1,25 +1,24 @@
 ---
-title: MonkeyWrench
-summary: A mobile-first app that runs an auto repair shop, from the first quote to the finished repair.
+title: Monkey Wrench
+summary: A board that shows where every car in a body shop is, from check-in to pickup.
 client: 5280 Auto Hail Repair & Collision Center
 year: 2025 – 2026
 order: 4
-figure: { value: "1 app", label: for employees and customers }
-flow: [Quote, Schedule, Track the repair]
-tags: [React Native, Django, REST APIs, PostgreSQL, CI/CD]
-link: { label: Open the 5280 app, href: "https://frontend-web-production.onrender.com" }
+logo: /logos/monkey-wrench.svg
+figure: { value: "5 stages", label: "from check-in to pickup, on one board" }
+flow: [Check-in, Body and paint, Ready for pickup]
+tags: [TypeScript, React, Django, React Native, PostgreSQL]
+link: { label: Visit monkeywrench.repair, href: "https://monkeywrench.repair" }
 ---
 
 ## The problem
 
 A repair passes through several departments, and everyone involved needs to know where it stands, including the customer.
 
-## What I built
+## Where it started
 
-A full-stack app with a React Native front end, a Django REST backend and a relational database. Each role gets its own view, status is visible at a glance, and the interface stays quick as the data grows.
+I built a full-stack app for 5280 with a React Native front end, a Django REST backend and a relational database. I designed the app, modeled the data, built the APIs and set up the CI/CD pipelines. New repairs were processed faster and overall repair times went down.
 
-I designed the app, modeled the data, built the APIs and set up the CI/CD pipelines.
+## Where it is now
 
-## The result
-
-New repairs are processed faster and overall repair times are down, saving shops time and money.
+[monkeywrench.repair](https://monkeywrench.repair) has a clickable prototype of the car board. It shows the stage every car is in, and which ones are late or blocked. It runs on sample cars saved in your browser, and it's laid out for a computer screen.

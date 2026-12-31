@@ -1,12 +1,14 @@
 ---
 title: Minecraft Playground
-summary: Generates block-by-block circle and dome layouts for Minecraft builders.
+summary: Block-by-block plans for circles, domes and pictures in Minecraft.
 client: Personal project
-year: "2025"
-order: 6
-figure: { value: Circles, label: made entirely of squares }
+year: 2025 – 2026
+order: 3
+logo: /logos/mc-playground.svg
+figure: { value: "222", label: blocks to match your pictures against }
+flow: [Pick a shape or picture, Preview the plan, Build it row by row]
 tags: [TypeScript, React, Algorithms]
-link: { label: Open Minecraft Playground, href: "https://minecraft-playground.vercel.app" }
+link: { label: Open Minecraft Playground, href: "https://dillyphilly.github.io/minecraftplayground/" }
 ---
 
 ## The problem
@@ -15,4 +17,8 @@ Minecraft is made of cubes, so there's no such thing as a circle. Builders have 
 
 ## What I built
 
-A playground that works it out for you. Adjust the inputs, watch the preview update, and get a predictable layout for a circle or dome, along with a summary of the blocks you'll need.
+A playground that works it out for you: circles up to 256 blocks across, domes up to 128 with a plan for each level and a 3D view, and pictures turned into blocks with a shopping list.
+
+Every plan has a "Build it" view that goes one row or column at a time and remembers where you stopped. It installs to a phone and works offline, and your pictures never leave the device.
+
+This is not an official Minecraft product, and it isn't approved by or associated with Mojang or Microsoft.
